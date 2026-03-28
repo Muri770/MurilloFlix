@@ -1,0 +1,644 @@
+/* Reset e base */
+* {
+    margin: 0;
+    /* Remove margem padrão de todos os elementos */
+    padding: 0;
+    /* Remove preenchimento padrão de todos os elementos */
+    box-sizing: border-box;
+    /* Inclui padding e border no cálculo da largura/altura */
+}
+
+/* Splash Screen */
+.splash-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    animation: splashFadeOut 1s ease-in 2.8s forwards;
+    perspective: 1000px;
+    overflow: hidden;
+}
+
+.splash-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+}
+
+.splash-lines {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+}
+
+.splash-line {
+    position: absolute;
+    background-color: #e50914;
+    animation: lineConverge 1.2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.splash-line-left {
+    left: -100px;
+    top: 50%;
+    width: 40%;
+    height: 2px;
+    animation: lineConvergeLeft 1.2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.splash-line-right {
+    right: -100px;
+    top: 50%;
+    width: 40%;
+    height: 2px;
+    animation: lineConvergeRight 1.2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.splash-line-top {
+    top: -100px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 2px;
+    height: 40%;
+    animation: lineConvergeTop 1.2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.splash-line-bottom {
+    bottom: -100px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 2px;
+    height: 40%;
+    animation: lineConvergeBottom 1.2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes lineConvergeLeft {
+    0% {
+        width: 0;
+        opacity: 0;
+    }
+    20% {
+        opacity: 1;
+    }
+    100% {
+        width: 40%;
+        opacity: 0;
+    }
+}
+
+@keyframes lineConvergeRight {
+    0% {
+        width: 0;
+        opacity: 0;
+    }
+    20% {
+        opacity: 1;
+    }
+    100% {
+        width: 40%;
+        opacity: 0;
+    }
+}
+
+@keyframes lineConvergeTop {
+    0% {
+        height: 0;
+        opacity: 0;
+    }
+    20% {
+        opacity: 1;
+    }
+    100% {
+        height: 40%;
+        opacity: 0;
+    }
+}
+
+@keyframes lineConvergeBottom {
+    0% {
+        height: 0;
+        opacity: 0;
+    }
+    20% {
+        opacity: 1;
+    }
+    100% {
+        height: 40%;
+        opacity: 0;
+    }
+}
+
+.splash-title {
+    position: relative;
+    font-size: 8rem;
+    font-weight: 900;
+    color: #e50914b9;
+    text-shadow: 0 0 40px rgba(187, 25, 33, 0.212), 0 0 80px rgba(187, 25, 33, 0.212);
+    animation: titleZoomIn 2s cubic-bezier(0.34, 1.56, 0.64, 1) forwards,
+              titleGlitch 0.3s cubic-bezier(0.4, 0, 0.2, 1) 1.2s;
+    letter-spacing: 4px;
+    z-index: 10;
+    text-transform: uppercase;
+}
+
+.splash-title::before,
+.splash-title::after {
+    content: 'MurilloFlix';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+}
+
+.splash-title::before {
+    animation: glitch1 0.3s cubic-bezier(0.4, 0, 0.2, 1) 1.2s;
+    color: #0ff;
+    z-index: -1;
+}
+
+.splash-title::after {
+    animation: glitch2 0.3s cubic-bezier(0.4, 0, 0.2, 1) 1.2s;
+    color: #f0f;
+    z-index: -2;
+}
+
+@keyframes titleZoomIn {
+    0% {
+        font-size: 0;
+        opacity: 0;
+        transform: scale(0.5) translateZ(0);
+        text-shadow: 0 0 0 rgba(229, 9, 20, 0);
+    }
+    50% {
+        font-size: 8rem;
+        opacity: 1;
+        transform: scale(1) translateZ(0);
+    }
+    100% {
+        font-size: 8rem;
+        opacity: 1;
+        transform: scale(1) translateZ(0);
+        text-shadow: 0 0 60px rgba(229, 9, 20, 0.664), 0 0 100px rgba(229, 9, 20, 0.733);
+    }
+}
+
+@keyframes glitch1 {
+    0% {
+        clip-path: polygon(0 0, 100% 0, 100% 45%, 0 58%);
+        transform: translate(-2px, -2px);
+        opacity: 1;
+    }
+    100% {
+        clip-path: polygon(0 0, 100% 0, 100% 45%, 0 58%);
+        transform: translate(2px, 2px);
+        opacity: 0;
+    }
+}
+
+@keyframes glitch2 {
+    0% {
+        clip-path: polygon(0 58%, 100% 45%, 100% 100%, 0 100%);
+        transform: translate(2px, 2px);
+        opacity: 1;
+    }
+    100% {
+        clip-path: polygon(0 58%, 100% 45%, 100% 100%, 0 100%);
+        transform: translate(-2px, -2px);
+        opacity: 0;
+    }
+}
+
+@keyframes splashFadeOut {
+    0% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+        pointer-events: none;
+    }
+}
+
+body {
+    font-family: 'Netflix Sans', Helvetica, Arial, sans-serif;
+    /* Define a fonte do site */
+    background-color: var(--bg-color);
+    /* Fundo (tema) */
+    color: var(--text-color);
+    /* Texto (tema) */
+    min-height: 100vh;
+    /* Altura mínima = altura da janela do navegador */
+    display: flex;
+    /* Ativa Flexbox para alinhamento */
+    flex-direction: column;
+    /* Organiza filhos em coluna (vertical) */
+    transition: background-color 0.6s ease, color 0.6s ease;
+}
+
+:root {
+    --bg-color: #000;
+    --text-color: #fff;
+    --card-bg: #111;
+    --card-border: rgba(255, 255, 255, 0.2);
+    --header-bg: transparent;
+    --button-bg: rgba(255, 255, 255, 0.12);
+    --button-color: #fff;
+}
+
+body.light-mode {
+    --bg-color: #f2f2f2;
+    --text-color: #222;
+    --card-bg: #ffffff;
+    --card-border: rgba(0, 0, 0, 0.1);
+    --header-bg: rgba(255, 255, 255, 0.7);
+    --button-bg: rgba(0, 0, 0, 0.1);
+    --button-color: #222;
+}
+
+body.dark-mode {
+    --bg-color: #000;
+    --text-color: #fff;
+    --card-bg: #111;
+    --card-border: rgba(255, 255, 255, 0.2);
+    --header-bg: rgba(0, 0, 0, 0.5);
+    --button-bg: rgba(255, 255, 255, 0.12);
+    --button-color: #fff;
+}
+
+/* Header */
+header {
+    position: relative;
+    padding: 2rem;
+    /* Espaço interno dos 4 lados (32px) */
+    text-align: center;
+    /* Centraliza o texto horizontalmente */
+    background: none;
+    transition: all 0.6s ease;
+}
+
+.theme-toggle {
+    position: absolute;
+    right: 1.1rem;
+    top: 1.1rem;
+    width: 70px;
+    height: 30px;
+    padding: 0;
+    border: none;
+    border-radius: 999px;
+    background-color: rgba(255, 255, 255, 0.2);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-start;
+    transition: all 0.6s ease;
+    overflow: hidden;
+}
+
+.theme-toggle::before {
+    content: '';
+    width: 25px;
+    height: 25px;
+    margin-left: 4px;
+    border-radius: 50%;
+    background-color: var(--bg-color);
+    box-shadow: 0 1px 6px rgba(0, 0, 0, 0.35);
+    transition: all 0.6s ease;
+}
+
+body.light-mode .theme-toggle {
+    background-color: rgba(0, 0, 0, 0.45);
+}
+
+body.light-mode .theme-toggle::before {
+    background-color: #fff;
+}
+
+.theme-toggle.active {
+    background-color: rgba(255, 255, 255, 0.6);
+}
+
+.theme-toggle.active::before {
+    transform: translateX(39px);
+    background-color: var(--button-color);
+}
+
+.theme-toggle:hover {
+    transform: scale(1.03);
+}
+
+
+header h1 {
+    font-size: 4rem;
+    /* Tamanho do título (48px) */
+    font-weight: bold;
+    /* Texto em negrito */
+    color: #e50914;
+    /* Cor vermelha Netflix */
+    text-shadow: 0 0 10px rgba(229, 9, 20, 0.568);
+    /* Sombra vermelha ao redor do texto (brilho) */
+
+}
+
+/* Main content */
+main {
+    flex: 1;
+    /* Ocupa todo espaço disponível verticalmente */
+    display: flex;
+    /* Ativa Flexbox */
+    align-items: center;
+    /* Centraliza verticalmente */
+    justify-content: center;
+    /* Centraliza horizontalmente */
+    padding: 2rem;
+    /* Espaço interno dos 4 lados */
+    transition: background-color 0.6s ease;
+}
+
+section {
+    text-align: center;
+    /* Centraliza o texto */
+    max-width: 800px;
+    /* Largura máxima da seção */
+    width: 100%;
+    /* Ocupa 100% da largura disponível */
+    transition: color 0.6s ease;
+}
+
+section h2 {
+    font-size: 2rem;
+    /* Tamanho do subtítulo (32px) */
+    margin-bottom: 3rem;
+    /* Espaço abaixo do título */
+    font-weight: 400;
+    /* Peso normal (mais leve que bold) */
+    font-family: 'Netflix Sans', Helvetica, Arial, sans-serif;
+}
+
+/* Profiles grid */
+.profiles {
+    display: grid;
+    /* Ativa CSS Grid */
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    /* Cria colunas responsivas mínimo 150px */
+    gap: 2rem;
+    /* Espaço entre os itens (32px) */
+    justify-items: center;
+    /* Centraliza itens horizontalmente */
+    list-style: none;
+    /* Remove os marcadores da lista */
+    transition: gap 0.6s ease;
+}
+
+.profile {
+    cursor: pointer;
+    /* Muda o cursor para "clicável" ao passar */
+    transition: transform 0.3s ease, background-color 0.6s ease, border-color 0.6s ease;
+    /* Suaviza transformações e cores em 0.3 e 0.6 segundos */
+}
+
+.profile:hover {
+    transform: scale(1.1);
+    /* Aumenta 10% ao passar o mouse */
+}
+
+.profile figure {
+    display: flex;
+    /* Ativa Flexbox */
+    flex-direction: column;
+    /* Organiza em coluna */
+    align-items: center;
+    /* Centraliza horizontalmente */
+    gap: 1rem;
+    /* Espaço entre elementos filho (16px) */
+}
+
+.profile img {
+    width: 120px;
+    /* Largura da imagem */
+    height: 120px;
+    /* Altura da imagem */
+    border-radius: 8px;
+    /* Canta arredondada de 8px */
+    object-fit: cover;
+    /* Recorta a imagem para preencher o espaço */
+    border: 3px solid transparent;
+    /* Borda invisível 3px para preparar o hover */
+    border-color: #fff;
+    /* Cor da borda (branca) */
+    border: 0.5px solid #ffffff7a;
+    /* Borda branca de 2px */
+    transition: border-color 0.6s ease, box-shadow 0.3s ease;
+}
+
+.profile:hover img {
+    animation: shadowGlow 2.0s ease-in-out forwards;
+    /* Anima sombra passando na imagem e mantém o estado final */
+}
+
+/* Keyframe da animação de sombra passando */
+@keyframes shadowGlow {
+    0% {
+        box-shadow: -10px 0 20px rgba(229, 9, 20, 0.5), inset -10px 0 20px rgba(255, 255, 255, 0.1);
+    }
+
+    50% {
+        box-shadow: 0 0 40px rgba(229, 9, 20, 0.9), inset 0 0 40px rgba(229, 9, 20, 0.5);
+    }
+
+    100% {
+        box-shadow: 10px 0 20px rgba(229, 9, 20, 0.5), inset 10px 0 20px rgba(229, 9, 20, 0.1);
+    }
+}
+
+.profile figcaption {
+    font-size: 1.2rem;
+    /* Tamanho do nome do perfil */
+    font-weight: 500;
+    /* Peso semi-bold */
+    margin-top: 0.5rem;
+    /* Espaço acima da legenda */
+    transition: color 0.6s ease;
+}
+
+/* Footer */
+footer {
+    padding: 1rem;
+    /* Espaço interno (16px) */
+    text-align: center;
+    /* Centraliza o texto */
+    color: #666;
+    /* Cor cinza escuro */
+    font-size: 0.9rem;
+    /* Tamanho pequeno (14px) */
+    transition: color 0.6s ease;
+}
+
+/* Responsividade */
+@media (min-width: 901px) {
+    /* Telas maiores que 900px - mantém perfis em horizontal */
+    .profiles {
+        grid-template-columns: repeat(3, 1fr);
+        /* Força 3 colunas em uma linha horizontal */
+    }
+}
+
+@media (max-width: 1200px) {
+
+    /* Grandes telas */
+    header h1 {
+        font-size: 3.5rem;
+    }
+}
+
+@media (max-width: 992px) {
+
+    /* Tablets grandes e laptops pequenos */
+    header h1 {
+        font-size: 3rem;
+    }
+
+    section h2 {
+        font-size: 1.8rem;
+    }
+
+    .profiles {
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+        gap: 1.8rem;
+    }
+
+    .profile img {
+        width: 110px;
+        height: 110px;
+    }
+}
+
+@media (max-width: 768px) {
+
+    /* Tablets e telas menores */
+    header {
+        padding: 1.5rem;
+    }
+
+    header h1 {
+        font-size: 2.5rem;
+    }
+
+    main {
+        padding: 1.5rem;
+    }
+
+    section h2 {
+        font-size: 1.5rem;
+        margin-bottom: 2rem;
+    }
+
+    .profiles {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+    }
+
+    .profile img {
+        width: 100px;
+        height: 100px;
+    }
+
+    .profile figcaption {
+        font-size: 1.1rem;
+    }
+}
+
+@media (max-width: 576px) {
+
+    /* Celulares médios */
+    header h1 {
+        font-size: 2rem;
+    }
+
+    section h2 {
+        font-size: 1.3rem;
+    }
+
+    .profiles {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+    }
+
+    .profile img {
+        width: 90px;
+        height: 90px;
+    }
+
+    .profile figcaption {
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+
+    /* Celulares pequenos */
+    header {
+        padding: 1rem;
+    }
+
+    header h1 {
+        font-size: 1.8rem;
+    }
+
+    main {
+        padding: 1rem;
+    }
+
+    section h2 {
+        font-size: 1.2rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .profiles {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .profile img {
+        width: 80px;
+        height: 80px;
+    }
+
+    .profile figcaption {
+        font-size: 0.9rem;
+    }
+
+    footer {
+        font-size: 0.8rem;
+        padding: 0.5rem;
+    }
+}
+
+@media (max-width: 320px) {
+
+    /* Celulares muito pequenos */
+    header h1 {
+        font-size: 1.5rem;
+    }
+
+    section h2 {
+        font-size: 1rem;
+    }
+
+    .profile img {
+        width: 70px;
+        height: 70px;
+    }
+
+    .profile figcaption {
+        font-size: 0.8rem;
+    }
+}
